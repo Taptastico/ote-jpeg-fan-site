@@ -174,9 +174,9 @@ a{color:var(--lb)}
       <div class="nv"><div class="ln" aria-hidden="true">1<br>2<br>3<br>4<br>5<br>6<br>7<br>8<br>9<br>10<br>11<br>12</div>
       <div class="md">
         <h2>About</h2>
-        <p>ote.jpeg grew up in Utah and started out rapping, before deciding the style didn't fit who he was. After years spent volunteering in Tokyo, he moved back there to make music, feeling Utah was too small a place for what he wanted to do.</p>
-        <p>"Ote" is the collective; "JPEG" is his own nickname, styled like a file format. He writes the lyrics and his partner OTE.midi handles production. Together they mix indie rock with hyperpop into an underground electronic sound, released on Overthought Entertainment.</p>
-        <p>He's spent time in Seoul working alongside Korean underground artists such as roomm, which led to the joint EP <i>2STAR</i>. His 2026 album <i>Occupation</i> follows burnout and the decision to walk away from conventional work culture.</p>
+        <p>ote.jpeg is from utah. he started out rapping but it never really felt like him, so he switched it up. he'd already spent a few years in tokyo volunteering, and utah was too small for the music he wanted to make, so he moved back out there.</p>
+        <p>the name: "Ote" is the group, "JPEG" is just his nickname (yes, like the file). he writes the lyrics and OTE.midi does the production. it's indie rock smashed into hyperpop, all out on Overthought Entertainment.</p>
+        <p>he's been going back and forth to seoul hanging with the korean underground scene, which is how <i>2STAR</i> with roomm happened. <i>Occupation</i> (2026) is pretty much about burnout and saying no to the 9 to 5.</p>
       </div></div>
       <div class="nst"><span>NORMAL  about.md</span><span>utf-8 · markdown</span></div>
     </div>
@@ -256,7 +256,7 @@ a{color:var(--lb)}
 <pre class="sc"><span class="dot">●</span> <b>tiktok-live.service</b> - ote.jpeg on TikTok LIVE
      Loaded: loaded (tiktok.com/@ote.jpeg/live; enabled)
      Active: <span class="st" id="ttH">checking…</span>
-       Info: <span id="ttP">status refreshed every minute</span></pre>
+       Info: <span id="ttP">refreshes every minute</span></pre>
         <p style="margin:16px 0 0"><a class="btn" href="https://www.tiktok.com/@ote.jpeg/live">▶ watch live on tiktok</a></p>
       </div>
     </div>
@@ -264,9 +264,9 @@ a{color:var(--lb)}
       <div class="tb"><b>kitty</b> journalctl -u shows<span>7</span></div>
       <div class="body">
 <pre class="jr"><b>Mar 29 2026</b> <span>zerotokyo</span>[野百合 -noyuri-]: show played
-  late-night party, "alternative" + "pop"
+  late night party, alt + pop
   doors 23:00 · adv ¥1,800 · door ¥2,500
-<b>-- </b>no upcoming shows logged. check X / Instagram<b> --</b></pre>
+<b>-- </b>no new shows yet, keep an eye on his X / insta<b> --</b></pre>
       </div>
     </div>
   </div>
@@ -315,7 +315,33 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 2
     </div>
   </div>
 </section>
-<footer><div class="wrap"><span>NORMAL · unofficial fan site, not made or endorsed by ote.jpeg</span><span>all music © its owners · keep scrolling ↓</span></div></footer>
+<style>
+.cr .body{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(14px,3vw,28px);align-items:center}
+.cr .av{font-size:clamp(9px,1.4vw,13px);line-height:1.15;margin:0;color:var(--arch);font-weight:800}
+.cr h2{font-size:clamp(22px,3vw,32px);color:var(--ink)}.cr h2 em{font-style:normal;color:var(--arch)}
+.cr p{margin:8px 0 0;max-width:60ch}.cr .note{color:var(--dim);font-size:13px}
+@media(max-width:560px){.cr .body{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band cr" id="credits">
+  <div class="wrap">
+    <div class="win rv">
+      <div class="tb"><b>kitty</b> cat ~/CREDITS<span>10</span></div>
+      <div class="body">
+<pre class="av" aria-hidden="true"> ┌──────┐
+ │ ◉  ◉ │
+ │  __  │
+ └──┬┬──┘
+  ──┘└──</pre>
+        <div>
+          <span class="p">credits@site <i>~</i> $</span> whoami
+          <h2>site by <em>ote_mrweiner_ded</em></h2>
+          <p>Hi I'm Ote.debt I like using linux, the design of the site is based of my arch linux laptop style, i mean no harm sorry if the link looked sketchy lol</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>NORMAL · fan made, not official, not run by ote.jpeg</span><span>music © its owners · keep scrolling ↓</span></div></footer>
 
 <style>
 .feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -439,9 +465,9 @@ const lb=document.getElementById('lb'),tt=document.getElementById('tt'),ttH=docu
 const ago=x=>{const m=Math.round((Date.now()-new Date(x))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
 const setLive=(st,head,sub)=>{lb.dataset.s=tt.dataset.s=st;lb.querySelector('span').textContent=st==='live'?'LIVE':st==='off'?'offline':'tiktok';ttH.textContent=head;ttP.textContent=sub};
 const checkLive=async()=>{try{const r=await fetch('live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
- if(d.live)setLive('live','active (running) — LIVE now',d.since?'went live '+ago(d.since):'join from the button below');
+ if(d.live)setLive('live','active (running) — LIVE now',d.since?'went live '+ago(d.since):'go go go, button below');
  else setLive('off','inactive (dead)',(d.since?'last live '+ago(d.since)+' · ':'')+'checked every ~10 min');}
- catch(e){setLive('unknown','unknown','status unavailable here, use the button')}};
+ catch(e){setLive('unknown','unknown','can\'t check from here, just hit the button')}};
 checkLive();setInterval(checkLive,60000);
 
 /* pixel bird hopping along the visualiser bars */
