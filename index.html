@@ -56,7 +56,7 @@ html{background:var(--bg)}body{background:transparent}
 @keyframes fade{to{opacity:0;transform:scale(.2) translateY(12px)}}
 </style>
 <canvas id="bg" aria-hidden="true"></canvas>
-<nav><div class="wrap"><b>ote.jpeg</b><a href="#about">About</a><a href="#music">Music</a><a href="#live">Live</a><a href="#links">Links</a><a href="#gallery">Gallery ∞</a></div><span id="prog"></span></nav>
+<nav><div class="wrap"><b>ote.jpeg</b><a href="#about">About</a><a href="#music">Music</a><a href="#live">Live</a><a href="#links">Links</a><a href="#gallery">Gallery ∞</a><a class="lb" id="lb" href="#live" data-s="unknown"><i></i><span>TikTok</span></a></div><span id="prog"></span></nav>
 
 <style>
 .hero{background:var(--pink);color:#0a0a0a;border-bottom:3px solid var(--ink)}
@@ -184,8 +184,24 @@ html{background:var(--bg)}body{background:transparent}
 .past{display:inline-block;font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:6px;padding:0 6px}
 @media(max-width:760px){.live .wrap{grid-template-columns:minmax(0,1fr)}}
 </style>
+<style>
+.lb{display:inline-flex;align-items:center;gap:7px;border:2px solid currentColor;border-radius:999px;padding:3px 12px!important;font-size:13px!important}
+.lb i{width:9px;height:9px;border-radius:50%;background:#888}
+.lb[data-s=live]{background:#ff2d55;border-color:#ff2d55;color:#fff}.lb[data-s=live] i{background:#fff;animation:blink 1s steps(2) infinite}
+.lb[data-s=off] i{background:var(--pink)}
+@keyframes blink{50%{opacity:.2}}
+.tt{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;border:3px solid var(--line);border-radius:14px;padding:18px 22px;background:var(--soft)}
+.tt .dot{width:22px;height:22px;border-radius:50%;background:#888;box-shadow:0 0 0 6px rgba(136,136,136,.2)}
+.tt[data-s=live]{background:#ff2d55;color:#fff;border-color:#0a0a0a}
+.tt[data-s=live] .dot{background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:ring 1.4s infinite}
+.tt[data-s=off] .dot{background:var(--pink);box-shadow:0 0 0 6px rgba(154,216,255,.3)}
+@keyframes ring{to{box-shadow:0 0 0 16px rgba(255,255,255,0)}}
+.tt h3{font-size:24px}.tt p{margin:4px 0 0;font-size:14px;opacity:.85}
+@media(max-width:600px){.tt{grid-template-columns:auto minmax(0,1fr)}.tt .btn{grid-column:1/-1;justify-content:center}}
+</style>
 <section class="live band" id="live">
   <div class="wrap">
+    <div class="tt" id="tt" data-s="unknown"><span class="dot" aria-hidden="true"></span><div><h3 id="ttH">TikTok LIVE: checking…</h3><p id="ttP">Status of @ote.jpeg, refreshed every minute.</p></div><a class="btn" href="https://www.tiktok.com/@ote.jpeg/live">Watch live on TikTok</a></div>
     <div class="rv"><h2>Live</h2><p>He plays the Tokyo underground club circuit. Check his X and Instagram for new dates.</p></div>
     <div class="ticket rv">
       <div class="d">MAR<big>29</big>2026</div>
@@ -326,6 +342,16 @@ if(!calm)rain();
 /* cursor pixel trail */
 if(!calm&&matchMedia('(pointer:fine)').matches){let last=0;addEventListener('mousemove',e=>{const t=performance.now();if(t-last<30)return;last=t;
  const p=document.createElement('i');p.className='px';p.style.left=e.clientX-5+'px';p.style.top=e.clientY-5+'px';p.style.background=pal[Math.floor(Math.random()*3)];document.body.appendChild(p);setTimeout(()=>p.remove(),600)})}
+
+/* TikTok live watcher: reads live.json written by the repo's GitHub Action */
+const lb=document.getElementById('lb'),tt=document.getElementById('tt'),ttH=document.getElementById('ttH'),ttP=document.getElementById('ttP');
+const ago=s=>{const m=Math.round((Date.now()-new Date(s))/60000);return m<1?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago'};
+const setLive=(st,head,sub)=>{lb.dataset.s=tt.dataset.s=st;lb.querySelector('span').textContent=st==='live'?'LIVE now':st==='off'?'Offline':'TikTok';ttH.textContent=head;ttP.textContent=sub};
+const checkLive=async()=>{try{const r=await fetch('live.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const d=await r.json();
+ if(d.live)setLive('live','ote.jpeg is LIVE on TikTok',d.since?'Went live '+ago(d.since)+'. Tap to join.':'Tap to join.');
+ else setLive('off','Not live right now',(d.since?'Last seen live '+ago(d.since)+'. ':'')+'Checked automatically every ~10 minutes.')}
+ catch(e){setLive('unknown','TikTok LIVE','Live status unavailable here. Use the button to check.')}};
+checkLive();setInterval(checkLive,60000);
 }
 </script>
 </body>
