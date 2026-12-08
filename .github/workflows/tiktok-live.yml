@@ -1,0 +1,44 @@
+name: TikTok live check
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check if @ote.jpeg is live
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request, datetime
+          url = "https://www.tiktok.com/@ote.jpeg/live"
+          req = urllib.request.Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36",
+              "Accept-Language": "en-US,en;q=0.9"})
+          try:
+              old = json.load(open("live.json"))
+          except Exception:
+              old = {"live": False}
+          now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+          try:
+              html = urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "ignore")
+              m = re.search(r'"liveRoom"\s*:\s*\{.*?"status"\s*:\s*(\d+)', html, re.S)
+              live = bool(m and m.group(1) == "2")
+              new = {"live": live, "since": old.get("since") if old.get("live") == live else now, "ok": True}
+          except Exception as e:
+              new = dict(old, ok=False)
+          if {k: new.get(k) for k in ("live", "since", "ok")} != {k: old.get(k) for k in ("live", "since", "ok")}:
+              json.dump(new, open("live.json", "w"))
+              print("changed", new)
+          else:
+              print("no change", new)
+          PY
+      - name: Save if changed
+        run: |
+          git config user.name "live-bot"
+          git config user.email "live-bot@users.noreply.github.com"
+          git add live.json
+          git diff --cached --quiet || (git commit -m "Update live status" && git push)
