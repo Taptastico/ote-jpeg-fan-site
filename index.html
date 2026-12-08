@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ote.jpeg fan site</title>
+<meta name="claude:search" content="An unofficial fan website for ote.jpeg, a Tokyo-based hyperpop and glitchcore artist. It has a bio, a filterable discography with generated glitch cover tiles, a past live show, a decorative visualiser, an endless generated glitch-art gallery and links to his profiles. Hot light blue, black and white, styled like a corrupted image file window.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: loud, playful, underground hyperpop — but tidy
+   IDEA: the page is a corrupted .jpeg file open in an image viewer
+   PICTURE: a big viewer window whose pixels glitch into his name
+   COLOUR and TYPE: light blue field, black ink, white, bright blue glitch; Dela Gothic One + Zen Kaku Gothic New
+   LAYOUT: hero, bio, scroll text, releases, live, visualiser, links, endless gallery */
+:root{color-scheme:light dark;--pink:light-dark(#9ad8ff,#5bbcf5);--ink:light-dark(#0a0a0a,#ffffff);--bg:light-dark(#ffffff,#0a0a0a);--soft:light-dark(#eef8ff,#0f1a22);--acid:#ffffff;--cyan:#3aa8ff;--line:light-dark(#0a0a0a,#9ad8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Dela Gothic One","Zen Kaku Gothic New",sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,48px)}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;font-weight:700;text-decoration:none;background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.btn:hover,.btn:focus-visible{background:var(--pink);color:#0a0a0a;outline:none}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+@keyframes glitchIn{0%{opacity:0;clip-path:inset(0 0 100% 0);transform:translateX(-12px)}20%{opacity:1;clip-path:inset(10% 0 60% 0);transform:translateX(10px)}40%{clip-path:inset(50% 0 20% 0);transform:translateX(-6px)}60%{clip-path:inset(0 0 40% 0);transform:translateX(4px)}100%{clip-path:inset(0);transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.85) rotate(-3deg)}70%{transform:scale(1.03) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes rgb{0%,100%{text-shadow:-3px 0 #3aa8ff,3px 0 #fff}50%{text-shadow:3px 0 #3aa8ff,-3px 0 #fff}}
+@keyframes load{from{width:0}to{width:99%}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.js .rv{opacity:0}.js .rv.in{opacity:1;animation:rise .7s cubic-bezier(.2,.8,.2,1) backwards}
+.js .card{opacity:0}.js .card.in{opacity:1;animation:pop .55s cubic-bezier(.2,.8,.2,1) backwards}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv,.js .card{opacity:1}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--ink);color:var(--bg)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:10px max(5vw,16px)}
+nav b{font-family:"Dela Gothic One",sans-serif;font-weight:400;margin-right:auto;font-size:18px}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 0}
+nav a:hover{color:var(--acid)}
+</style>
+<style>
+html{background:var(--bg)}body{background:transparent}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.55}
+#prog{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--pink)}
+.px{position:fixed;width:10px;height:10px;pointer-events:none;z-index:9;background:var(--cyan);animation:fade .6s forwards}
+@keyframes fade{to{opacity:0;transform:scale(.2) translateY(12px)}}
+</style>
+<canvas id="bg" aria-hidden="true"></canvas>
+<nav><div class="wrap"><b>ote.jpeg</b><a href="#about">About</a><a href="#music">Music</a><a href="#live">Live</a><a href="#links">Links</a><a href="#gallery">Gallery ∞</a></div><span id="prog"></span></nav>
+
+<style>
+.hero{background:var(--pink);color:#0a0a0a;border-bottom:3px solid var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(56px,10vw,112px);letter-spacing:-.02em}
+.hero h1 span{color:var(--acid);-webkit-text-stroke:2px #0a0a0a}
+.hero p{font-size:18px;max-width:34ch;margin:16px 0 24px}
+.hero .ja{font-size:15px;opacity:.8;margin:6px 0 0}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn{background:#fff;color:#0a0a0a;border-color:#0a0a0a}
+.win{background:#fff;border:3px solid #0a0a0a;border-radius:14px;box-shadow:10px 10px 0 #0a0a0a;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:3px solid #0a0a0a;background:var(--acid);font-weight:700;font-size:14px;color:#0a0a0a}
+.bar i{width:12px;height:12px;border-radius:50%;border:2px solid #0a0a0a;background:#fff}
+.bar span{margin-left:auto;font-weight:400}
+.win .fig{position:relative;aspect-ratio:4/3;background:#0a0a0a}
+.win svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.status{padding:6px 12px;font-size:13px;border-top:3px solid #0a0a0a;background:#fff;color:#0a0a0a;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@keyframes jit{0%,92%,100%{transform:none}94%{transform:translate(-6px,0)}96%{transform:translate(5px,-2px)}}
+.g{animation:jit 3.2s steps(1) infinite}
+@media(max-width:760px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{animation:glitchIn .9s steps(1,end) both}
+.hero h1 span{display:inline-block;animation:rgb 1.6s steps(2) infinite}
+.hero .ja,.hero p,.cta{animation:rise .7s .5s both}.cta{animation-delay:.7s}
+.win{animation:pop .8s .3s both,float 5s 1.2s ease-in-out infinite}
+.load{position:relative;flex:1 1 120px;max-width:180px;height:12px;border:2px solid #0a0a0a;border-radius:6px;overflow:hidden;align-self:center}
+.load i{position:absolute;inset:0 auto 0 0;background:var(--pink);animation:load 3s 1s cubic-bezier(.3,.9,.4,1) both}
+.cta .btn{transition:transform .15s,box-shadow .15s}.cta .btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 #0a0a0a}
+.tick{background:#0a0a0a;color:#fff;overflow:hidden;border-bottom:3px solid #0a0a0a;padding:12px 0}
+.tick div{display:flex;width:max-content;animation:slide 28s linear infinite}
+.tick span{font-family:"Dela Gothic One",sans-serif;font-size:22px;white-space:nowrap;padding:0 18px}
+.tick span:nth-child(odd){color:var(--pink)}
+.tick:hover div{animation-play-state:paused}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div>
+      <h1>ote<span>.jpeg</span></h1>
+      <p class="ja">東京 · hyperpop / glitchcore</p>
+      <p>Utah-born, Tokyo-based. Chaotic production, very honest lyrics, and one half of the duo Ote.</p>
+      <div class="cta">
+        <a class="btn" href="https://open.spotify.com/artist/71LuH1JAkJtKWrjqHtz0na">Listen on Spotify</a>
+        <a class="btn" href="#music">See releases</a>
+      </div>
+    </div>
+    <div class="win" aria-label="Glitched image viewer showing the name ote.jpeg">
+      <div class="bar"><i></i><i></i><i></i> ote.jpeg <span>file may be corrupted</span></div>
+      <div class="fig"><svg id="glitch" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Pixel glitch artwork"></svg></div>
+      <div class="status"><span>JPEG · 4:3 · Tokyo</span><span class="load" aria-hidden="true"><i></i></span><span>loading feelings… 99%</span></div>
+    </div>
+  </div>
+</header>
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
+
+<style>
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.about p{max-width:65ch;font-size:17px}
+.facts{list-style:none;margin:0;padding:0;border:3px solid var(--line);border-radius:14px;background:var(--soft)}
+.facts li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:2px dashed var(--line)}
+.facts li:last-child{border:0}
+.facts b{font-size:14px}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="about band" id="about">
+  <div class="wrap">
+    <div>
+      <h2 class="rv">About</h2>
+      <p>ote.jpeg grew up in Utah and started out rapping, before deciding the style didn't fit who he was. After years spent volunteering in Tokyo, he moved back there to make music, feeling Utah was too small a place for what he wanted to do.</p>
+      <p>"Ote" is the collective; "JPEG" is his own nickname, styled like a file format. He writes the lyrics and his partner OTE.midi handles production. Together they mix indie rock with hyperpop into an underground electronic sound, with releases on Overthought Entertainment.</p>
+      <p>He's spent time in Seoul working alongside Korean underground artists such as roomm, which led to the joint EP <i>2STAR</i>. His 2026 album <i>Occupation</i> follows burnout and the decision to walk away from conventional work culture.</p>
+    </div>
+    <ul class="facts rv">
+      <li><b>From</b><span>Utah, USA</span></li>
+      <li><b>Based in</b><span>Tokyo, Japan</span></li>
+      <li><b>Genre</b><span>Hyperpop, glitchcore, electro-pop</span></li>
+      <li><b>Duo</b><span>Ote: ote.jpeg (lyrics) + OTE.midi (production)</span></li>
+      <li><b>Influences</b><span>Linkin Park, Marquis Bassey</span></li>
+      <li><b>Label</b><span>Overthought Entertainment</span></li>
+      <li><b>Worked with</b><span>roomm, Sebii, jjean, funeral, Connor Cristi</span></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.big{padding:clamp(28px,5vw,72px) 0;overflow:hidden;border-block:3px solid var(--line);background:var(--ink);color:var(--bg)}
+.big div{white-space:nowrap;font-family:"Dela Gothic One",sans-serif;font-size:clamp(56px,11vw,150px);line-height:1.05;will-change:transform}
+.big div:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--pink)}
+.big div:nth-child(3){color:var(--pink)}
+</style>
+<section class="big" aria-label="Hyperpop, glitchcore, Tokyo">
+<div data-s="-0.35">HYPERPOP ✶ GLITCHCORE ✶ HYPERPOP ✶ GLITCHCORE ✶ HYPERPOP ✶</div>
+<div data-s="0.3">東京 TOKYO ✶ 東京 TOKYO ✶ 東京 TOKYO ✶ 東京 TOKYO ✶</div>
+<div data-s="-0.25">ote.jpeg ✶ OTE.midi ✶ ote.jpeg ✶ OTE.midi ✶ ote.jpeg ✶</div>
+</section>
+
+<style>
+.music{background:var(--soft);border-block:3px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px}
+.card{display:block;text-decoration:none;color:inherit;background:var(--bg);border:3px solid var(--line);border-radius:12px;overflow:hidden;transition:transform .15s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--line)}
+.card svg{display:block;width:100%;aspect-ratio:1;border-bottom:3px solid var(--line)}
+.card div{padding:10px 12px 12px}
+.card h3{font-size:17px;overflow-wrap:anywhere}
+.card p{margin:4px 0 0;font-size:14px;opacity:.8}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--pink);color:#0a0a0a;border-radius:6px;padding:0 6px;margin-top:6px}
+.note{font-size:13px;opacity:.75;margin-top:18px}
+</style>
+<section class="music band" id="music">
+  <div class="wrap">
+    <div class="head rv"><h2>Releases</h2><div class="chips" id="chips"></div></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Tiles are placeholder glitch art; tap any release to open it on Spotify with the real cover. Release list gathered from public streaming listings; newest first.</p>
+  </div>
+</section>
+
+<style>
+.live .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ticket{display:grid;grid-template-columns:auto minmax(0,1fr);border:3px solid var(--line);border-radius:14px;overflow:hidden}
+.ticket .d{background:var(--pink);color:#0a0a0a;padding:18px 22px;text-align:center;font-family:"Dela Gothic One",sans-serif;border-right:3px dashed var(--line)}
+.ticket .d big{display:block;font-size:44px;line-height:1}
+.ticket .i{padding:16px 20px}
+.ticket .i h3{font-size:22px}
+.ticket .i p{margin:6px 0 0}
+.past{display:inline-block;font-size:13px;font-weight:700;border:2px solid var(--line);border-radius:6px;padding:0 6px}
+@media(max-width:760px){.live .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="live band" id="live">
+  <div class="wrap">
+    <div class="rv"><h2>Live</h2><p>He plays the Tokyo underground club circuit. Check his X and Instagram for new dates.</p></div>
+    <div class="ticket rv">
+      <div class="d">MAR<big>29</big>2026</div>
+      <div class="i"><span class="past">Past show</span><h3>野百合 -noyuri-</h3><p>ZEROTOKYO, Tokyo · late-night party around "alternative" and "pop"</p><p style="font-size:14px;opacity:.8">Doors 11PM · Adv ¥1,800 · Door ¥2,500</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.viz{background:#0a0a0a;color:#fff;position:relative;overflow:hidden}
+.viz .wrap{position:relative}
+.viz h2{position:relative;z-index:1;margin-bottom:8px}
+.viz p{position:relative;z-index:1;margin:0 0 20px;opacity:.75;font-size:14px}
+.eq{display:grid;grid-template-columns:repeat(32,minmax(0,1fr));gap:4px;height:clamp(180px,30vw,320px);align-items:end}
+.eq i{display:block;background:linear-gradient(#ffffff,#9ad8ff 40%,#3aa8ff);height:20%;border-radius:2px;transition:height .12s linear}
+@media(max-width:600px){.eq{grid-template-columns:repeat(16,minmax(0,1fr))}.eq i:nth-child(n+17){display:none}}
+</style>
+<section class="viz band" aria-label="Decorative pixel equaliser">
+<div class="wrap"><h2 class="rv">ACCELERATION</h2><p>Decorative visualiser — no audio plays here.</p><div class="eq" id="eq"></div></div>
+</section>
+
+<style>
+.links{background:var(--ink);color:var(--bg)}
+.links h2{margin-bottom:20px}
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.lg a{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:12px 18px;border:2px solid var(--bg);border-radius:12px;text-decoration:none;font-weight:700;font-size:18px}
+.lg a:hover,.lg a:focus-visible{background:var(--pink);color:#0a0a0a;border-color:var(--pink)}
+.lg small{font-weight:400;font-size:13px;opacity:.75}
+footer{padding:22px max(5vw,16px);font-size:14px;background:var(--pink);color:#0a0a0a;border-top:3px solid #0a0a0a}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<section class="links band" id="links">
+  <div class="wrap">
+    <h2 class="rv">Find him</h2>
+    <div class="lg rv">
+      <a href="https://open.spotify.com/artist/71LuH1JAkJtKWrjqHtz0na">Spotify <small>stream</small></a>
+      <a href="https://www.instagram.com/ote.jpeg/">Instagram <small>@ote.jpeg</small></a>
+      <a href="https://x.com/otejpeg">X <small>@otejpeg</small></a>
+      <a href="https://www.youtube.com/watch?v=2vgZ4PLYzJs">YouTube <small>Rent Free MV</small></a>
+      <a href="https://soundcloud.com/otejpeg">SoundCloud <small>otejpeg</small></a>
+      <a href="https://linktr.ee/ote.jpeg">Linktree <small>all links</small></a>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>Unofficial fan site — not made or endorsed by ote.jpeg.</span><span>All music © its owners. Keep scrolling ↓</span></div></footer>
+<style>
+.gal{background:var(--bg)}
+.gal h2{margin-bottom:6px}.gal>.wrap>p{margin:0 0 22px;opacity:.75}
+.feed{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.fr{border:3px solid var(--line);border-radius:10px;overflow:hidden;background:var(--soft);animation:pop .5s backwards}
+.fr svg{display:block;width:100%;aspect-ratio:1}
+.fr span{display:block;padding:6px 10px;font-size:13px;border-top:3px solid var(--line)}
+#more{text-align:center;padding:30px 0;font-family:"Dela Gothic One",sans-serif}
+</style>
+<section class="gal band" id="gallery">
+<div class="wrap"><h2>Endless .jpeg</h2><p>Generated glitch frames that never run out. Scroll forever.</p><div class="feed" id="feed"></div><div id="more">loading more frames…</div></div>
+</section>
+
+<script>
+{
+const R=[
+["Occupation","Album","2026"],["Oh Well","Single","2026"],["Rent Free","Single","May 2026"],["PERSONIFIED","Single","Mar 2026"],
+["2STAR","EP","2026","with roomm"],["ACCELERATION","EP","Dec 2025","5 tracks"],["BETTERBYNOW","Single","Oct 2025"],
+["IDONTGETIT","Single","Sep 2025","feat. jjean"],["HOUSEOFGLASS","Single","Jul 2025"],["GOHOME!","Single","Jun 2025"],
+["PRAY4YOU","Single","May 2025"],["DYNAMICS","EP","Oct 2024","4 tracks"],["BIGSTAR!","Single","Sep 2024","feat. Sebii"],
+["FACEDOWN","Single","Aug 2024"],["TRAJECTORY","EP","Mar 2024","4 tracks"],["OFFTHAT","Single","Sep 2023","feat. funeral"]];
+const pal=["#9ad8ff","#ffffff","#3aa8ff","#0a0a0a","#d6efff"];
+const hash=s=>{let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0};
+const rng=seed=>()=>((seed=Math.imul(seed^seed>>>15,seed|1)+0x6D2B79F5|0)>>>0)/4294967296;
+const cover=t=>{const r=rng(hash(t));let o=`<rect width="8" height="8" fill="${pal[Math.floor(r()*3)]}"/>`;
+ for(let y=0;y<8;y++)for(let x=0;x<8;x++)if(r()<.38)o+=`<rect x="${x}" y="${y}" width="${r()<.25?3:1}" height="1" fill="${pal[Math.floor(r()*5)]}"/>`;
+ return `<svg viewBox="0 0 8 8" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`};
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const grid=document.getElementById('grid'),chips=document.getElementById('chips');
+let f="All";
+const draw=()=>{grid.innerHTML=R.filter(r=>f==="All"||r[1]===f).map(r=>`<a class="card" href="https://open.spotify.com/search/${encodeURIComponent("ote.jpeg "+r[0])}" aria-label="${esc(r[0])} on Spotify">${cover(r[0])}<div><h3>${esc(r[0])}</h3><p>${esc(r[2])}${r[3]?" · "+esc(r[3]):""}</p><span class="tag">${r[1]}</span><p style="font-size:13px">Listen on Spotify →</p></div></a>`).join('');
+ chips.innerHTML=["All","Album","EP","Single"].map(c=>`<button class="btn" aria-pressed="${c===f}" data-c="${c}">${c}</button>`).join('')};
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b){f=b.dataset.c;draw()}});
+draw();
+
+const g=document.getElementById('glitch'),r=rng(7);let s='<rect width="400" height="300" fill="#0a0a0a"/>';
+for(let i=0;i<46;i++){const y=Math.floor(r()*30)*10;s+=`<rect x="${Math.floor(r()*40)*10}" y="${y}" width="${10+Math.floor(r()*14)*10}" height="10" fill="${pal[Math.floor(r()*3)]}" opacity="${.35+r()*.6}"/>`}
+const T='<text x="200" y="172" text-anchor="middle" font-family="Dela Gothic One, sans-serif" font-size="76"';
+s+=`<g class="g">${T} fill="#3aa8ff" transform="translate(-5,2)">jpeg</text>${T} fill="#9ad8ff" transform="translate(5,-2)">jpeg</text></g>${T} fill="#ffffff">jpeg</text>`;
+for(let i=0;i<6;i++){const y=60+Math.floor(r()*18)*10;s+=`<rect class="g" x="0" y="${y}" width="400" height="${4+Math.floor(r()*6)}" fill="${pal[Math.floor(r()*3)]}" opacity=".55" style="animation-delay:${(r()*3).toFixed(2)}s"/>`}
+s+='<text x="200" y="230" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-size="18" fill="#9ad8ff">東京 · ote.jpeg</text>';
+g.innerHTML=s;
+
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.querySelectorAll('.about p').forEach(p=>p.classList.add('rv'));
+document.getElementById('tick').innerHTML=[...R,...R].map(r=>`<span>${esc(r[0])}</span><span>✶</span>`).join('');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const watch=()=>{document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
+ document.querySelectorAll('.card').forEach((c,i)=>{c.style.animationDelay=(i%8)*60+'ms';io.observe(c)})};
+watch();
+chips.addEventListener('click',()=>setTimeout(watch,0));
+setTimeout(()=>document.querySelectorAll('.rv,.card').forEach(el=>{if(el.getBoundingClientRect().top<innerHeight)el.classList.add('in')}),50);
+if(!calm){
+ grid.addEventListener('mousemove',e=>{const c=e.target.closest('.card');if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+  c.style.transform=`perspective(600px) rotateX(${(-y*12).toFixed(1)}deg) rotateY(${(x*12).toFixed(1)}deg) translateY(-4px)`});
+ grid.addEventListener('mouseout',e=>{const c=e.target.closest('.card');if(c&&!c.contains(e.relatedTarget))c.style.transform=''});
+ const live=document.createElementNS('http://www.w3.org/2000/svg','g');g.insertBefore(live,g.children[1]);
+ const r2=rng(99);
+ const flick=setInterval(()=>{let o='';for(let i=0;i<8;i++){const y=Math.floor(r2()*30)*10;o+=`<rect x="${Math.floor(r2()*40)*10}" y="${y}" width="${20+Math.floor(r2()*16)*10}" height="${r2()<.5?10:4}" fill="${pal[Math.floor(r2()*3)]}" opacity="${(.3+r2()*.6).toFixed(2)}"/>`}live.innerHTML=o},160);
+}
+
+/* infinite gallery */
+const feed=document.getElementById('feed');let n=0;
+const frame=k=>{const r=rng(k*7919+13),bg=pal[Math.floor(r()*4)];let o=`<rect width="16" height="16" fill="${bg}"/>`;
+ const sym=r()<.5;for(let y=0;y<16;y++)for(let x=0;x<(sym?8:16);x++)if(r()<.3){const c=pal[Math.floor(r()*5)],w=r()<.2?4:1;o+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${c}"/>`;if(sym)o+=`<rect x="${16-x-w}" y="${y}" width="${w}" height="1" fill="${c}"/>`}
+ return `<div class="fr">${`<svg viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">${o}</svg>`}<span>ote_${String(k).padStart(4,'0')}.jpeg · ${esc(R[k%R.length][0])}</span></div>`};
+const addFrames=()=>{let o='';for(let i=0;i<24;i++)o+=frame(++n);feed.insertAdjacentHTML('beforeend',o);
+ if(feed.children.length>480)for(let i=0;i<24;i++)feed.firstElementChild.remove()};
+addFrames();
+const more=new IntersectionObserver(es=>{if(es[0].isIntersecting)addFrames()},{rootMargin:'800px'});more.observe(document.getElementById('more'));
+
+/* progress bar + parallax text */
+const prog=document.getElementById('prog'),rows=[...document.querySelectorAll('.big div')],bigS=document.querySelector('.big');
+let ticking=false,lastY=scrollY,speed=0;
+const onScroll=()=>{ticking=false;const y=scrollY;speed=Math.min(40,Math.abs(y-lastY));lastY=y;
+ const max=document.documentElement.scrollHeight-innerHeight;prog.style.width=(max>0?y/max*100:0)+'%';
+ if(!calm){const t=bigS.getBoundingClientRect().top;rows.forEach(d=>d.style.transform=`translateX(${(t*+d.dataset.s-200).toFixed(1)}px)`)}};
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
+
+/* equaliser */
+const eq=document.getElementById('eq');eq.innerHTML='<i></i>'.repeat(32);const bars=[...eq.children];
+if(!calm){let ph=0;setInterval(()=>{ph+=.35;bars.forEach((b,i)=>{const v=.5+.35*Math.sin(ph+i*.45)+.25*Math.sin(ph*1.7-i*.2)+Math.random()*.2;b.style.height=Math.max(6,Math.min(100,v*80))+'%'})},120)}
+else bars.forEach((b,i)=>b.style.height=(30+50*Math.abs(Math.sin(i*.5)))+'%');
+
+/* pixel rain background, speeds up when you scroll */
+const cv=document.getElementById('bg'),cx=cv.getContext('2d');let drops=[];
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight;drops=Array.from({length:Math.floor(innerWidth/22)},(_,i)=>({x:i*22,y:Math.random()*innerHeight,v:1+Math.random()*3}))};
+size();addEventListener('resize',size);
+const cols=['#9ad8ff','#3aa8ff','#0a0a0a'];
+const rain=()=>{cx.clearRect(0,0,cv.width,cv.height);for(const d of drops){d.y+=d.v+speed*.4;if(d.y>cv.height)d.y=-30;cx.fillStyle=cols[(d.x/22|0)%3];cx.globalAlpha=.5;cx.fillRect(d.x,d.y,10,10);cx.globalAlpha=.2;cx.fillRect(d.x,d.y-14,10,10)}speed*=.9;requestAnimationFrame(rain)};
+if(!calm)rain();
+
+/* cursor pixel trail */
+if(!calm&&matchMedia('(pointer:fine)').matches){let last=0;addEventListener('mousemove',e=>{const t=performance.now();if(t-last<30)return;last=t;
+ const p=document.createElement('i');p.className='px';p.style.left=e.clientX-5+'px';p.style.top=e.clientY-5+'px';p.style.background=pal[Math.floor(Math.random()*3)];document.body.appendChild(p);setTimeout(()=>p.remove(),600)})}
+}
+</script>
+</body>
+</html>
