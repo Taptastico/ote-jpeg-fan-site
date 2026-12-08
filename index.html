@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ote.jpeg fan site</title>
-<meta name="claude:search" content="An unofficial fan website for ote.jpeg, a Tokyo-based hyperpop and glitchcore artist, styled like a customised Arch Linux tiling desktop. A boot log, a status bar with workspaces, a system-info terminal, package-list discography, a live TikTok status service, a terminal audio visualiser and an endless image-viewer gallery. Dark ground with Arch-style blue, monospace type.">
+<meta name="claude:search" content="An unofficial fan website for ote.jpeg, a Tokyo-based hyperpop and glitchcore artist, styled like a customised Arch Linux tiling desktop. A boot log, a status bar with workspaces, a system-info terminal, package-list discography, a live TikTok status service, a terminal audio visualiser with a hopping pixel bird and an endless image-viewer gallery. Dark ground with Arch-style blue, monospace type.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -271,6 +271,9 @@ a{color:var(--lb)}
 </section>
 
 <style>
+.eqw{position:relative}
+#bird{position:absolute;left:0;bottom:0;width:44px;height:40px;z-index:2;pointer-events:none;will-change:transform;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+#bird svg{width:100%;height:100%;display:block}
 .eq{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:3px;height:clamp(160px,26vw,280px);align-items:end}
 .eq i{display:block;height:20%;background:linear-gradient(var(--lb),var(--arch));transition:height .12s linear}
 @media(max-width:600px){.eq{grid-template-columns:repeat(20,minmax(0,1fr))}.eq i:nth-child(n+21){display:none}}
@@ -280,7 +283,7 @@ a{color:var(--lb)}
   <div class="wrap">
     <div class="win rv">
       <div class="tb"><b>cava</b> ACCELERATION<span>8</span></div>
-      <div class="body"><h2>ACCELERATION</h2><div class="eq" id="eq" aria-hidden="true"></div></div>
+      <div class="body"><h2>ACCELERATION</h2><div class="eqw"><div class="eq" id="eq" aria-hidden="true"></div><div id="bird" aria-hidden="true"><svg viewBox="0 0 11 10" shape-rendering="crispEdges"><g id="bwing"></g></svg></div></div></div>
     </div>
   </div>
 </section>
@@ -438,6 +441,24 @@ const checkLive=async()=>{try{const r=await fetch('live.json?t='+Date.now(),{cac
  else setLive('off','inactive (dead)',(d.since?'last live '+ago(d.since)+' · ':'')+'checked every ~10 min');}
  catch(e){setLive('unknown','unknown','status unavailable here, use the button')}};
 checkLive();setInterval(checkLive,60000);
+
+/* pixel bird hopping along the visualiser bars */
+{const P={'.':null,b:'#9ad8ff',d:'#1793d1',w:'#e6edf3',y:'#f5d76e',k:'#05070a'};
+ const body=["...bbbb....","..bbbbbb...","..bbkbbbyy.",".bbbbbbbyy.","dbbbbbbbb..","ddbwwwwbb..",".dbwwwwb...","..bbbbb....","...y..y....","..yy.yy...."];
+ const wingUp=[[0,3],[1,3],[0,2]],wingDn=[[0,5],[1,6],[0,6]];
+ const svg=document.querySelector('#bird svg'),wing=document.getElementById('bwing');
+ let o='';body.forEach((r,y)=>[...r].forEach((c,x)=>{if(P[c])o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${P[c]}"/>`}));svg.insertAdjacentHTML('afterbegin',o);
+ const flap=up=>wing.innerHTML=(up?wingUp:wingDn).map(([x,y])=>`<rect x="${x}" y="${y}" width="1" height="1" fill="#1793d1"/>`).join('');
+ const bird=document.getElementById('bird');
+ const vis=()=>bars.filter(b=>b.offsetParent!==null);
+ const spot=b=>({x:b.offsetLeft+b.offsetWidth/2-22,y:b.offsetHeight});
+ let i=0,dir=1,t0=performance.now();const HOP=260;
+ const step=now=>{const v=vis();if(!v.length){requestAnimationFrame(step);return}
+  if(i>=v.length)i=v.length-1;let j=i+dir;if(j<0||j>=v.length){dir=-dir;j=i+dir}
+  let k=(now-t0)/HOP;if(k>=1){i=j;t0=now;k=0;j=i+dir;if(j<0||j>=v.length){dir=-dir;j=i+dir}}
+  const a=spot(v[i]),b=spot(v[j]),x=a.x+(b.x-a.x)*k,y=a.y+(b.y-a.y)*k+Math.sin(Math.PI*k)*38;
+  bird.style.transform=`translate(${x.toFixed(1)}px,${(-y).toFixed(1)}px) scaleX(${dir})`;flap(k>.15&&k<.6);requestAnimationFrame(step)};
+ if(calm){const v=vis();flap(false);setTimeout(()=>{const s=spot(v[Math.floor(v.length/2)]);bird.style.transform=`translate(${s.x}px,${-s.y}px)`},50)}else requestAnimationFrame(step);}
 }
 </script>
 </body>
